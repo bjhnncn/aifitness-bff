@@ -1,0 +1,34 @@
+type Query {
+  dietPlan(planCode: String!): DietPlan
+  dietPlans: [DietPlan!]!
+  bodyParts(plan: PlanTier!): [String!]!
+  exercises(bodyPart: String!): [Exercise!]!
+}
+
+type Mutation {
+  register(input: RegisterInput!): User!
+  login(input: LoginInput!): AuthPayload!
+  resetPassword(input: ResetPasswordInput!): MessagePayload!
+  sendContactMessage(input: ContactInput!): MessagePayload!
+  resetVision: Boolean!
+}
+
+type Subscription {
+  videoFrame: VideoFrame!
+}
+
+enum PlanTier { DIAMOND GOLD SILVER }
+
+type VideoFrame { jpegBase64: String! }
+type DietPlan { planCode: String! title: String! meals: [String!]! }
+type Exercise { id: ID! name: String! gifUrl: String gifDataUrl: String bodyPart: String }
+type User { id: ID! username: String! email: String! }
+type AuthPayload { token: String! username: String! }
+type MessagePayload { message: String! }
+
+input RegisterInput { username: String! email: String! phone: String! password: String! }
+input LoginInput { email: String! password: String! }
+input ResetPasswordInput { email: String! newPassword: String! }
+input ContactInput { email: String! message: String! }
+
+

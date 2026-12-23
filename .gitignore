@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.vscode/
+HELP.md
+*.log
+
+
+.env
+.env.*
+
+config/application-local.yml

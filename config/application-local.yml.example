@@ -1,0 +1,3 @@
+# Copy to config/application-local.yml (gitignored), paste your key, then run with profile: local
+exercisedb:
+  api-key: PASTE_YOUR_KEY_HERE
