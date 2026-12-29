@@ -25,4 +25,3 @@ public class ContactClient {
                 .body(MessageResponse.class);
     }
 }
-

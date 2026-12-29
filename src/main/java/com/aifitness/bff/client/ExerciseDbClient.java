@@ -62,6 +62,39 @@ public class ExerciseDbClient {
                 .body(new ParameterizedTypeReference<List<Exercise>>() { });
     }
     /**
+     * Looks an exercise up by name via {@code /exercises/name/{name}}. Cached by lower-cased name,
+     * including "no match" (null); errors throw and are therefore never cached.
+     */
+    @Cacheable(cacheNames = "exerciseByName", key = "#root.args[0].toLowerCase()")
+    public Exercise exerciseByName(String name) {
+        requireKey();
+        List<Exercise> found = client.get()
+                .uri("/exercises/name/{name}?limit=10&offset=0", name)
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<Exercise>>() { });
+        return pickBestMatch(name, found);
+    }
+    /** Exact (case-insensitive) match, else the shortest name containing the text, else null. */
+    static Exercise pickBestMatch(String name, List<Exercise> candidates) {
+        if (candidates == null || candidates.isEmpty()) {
+            return null;
+        }
+        String wanted = name.trim().toLowerCase();
+        Exercise partial = null;
+        for (Exercise e : candidates) {
+            if (e == null || e.name() == null) {
+                continue;
+            }
+            String candidate = e.name().toLowerCase();
+            if (candidate.equals(wanted)) {
+                return e;
+            }
+            if (candidate.contains(wanted) && (partial == null || e.name().length() < partial.name().length())) {
+                partial = e;
+            }
+        }
+        return partial;
+    }    /**
      * Returns the exercise animation (GIF bytes) from ExerciseDB's authenticated
      * {@code /image} endpoint. Cached per exercise id; failures are not cached.
      */

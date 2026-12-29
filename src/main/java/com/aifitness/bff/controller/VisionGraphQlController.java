@@ -27,4 +27,3 @@ public class VisionGraphQlController {
         return visionClient.videoFrames();
     }
 }
-

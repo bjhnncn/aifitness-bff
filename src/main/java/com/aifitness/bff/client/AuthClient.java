@@ -47,4 +47,3 @@ public class AuthClient {
                 .body(MessageResponse.class);
     }
 }
-

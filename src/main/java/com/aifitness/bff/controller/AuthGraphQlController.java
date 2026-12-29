@@ -38,4 +38,3 @@ public class AuthGraphQlController {
         return authClient.resetPassword(input);
     }
 }
-

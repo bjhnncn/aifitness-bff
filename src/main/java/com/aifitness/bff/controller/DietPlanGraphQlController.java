@@ -27,4 +27,3 @@ public class DietPlanGraphQlController {
         return dietPlanClient.list();
     }
 }
-

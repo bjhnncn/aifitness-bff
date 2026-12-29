@@ -24,4 +24,3 @@ public class ContactGraphQlController {
         return contactClient.send(input);
     }
 }
-

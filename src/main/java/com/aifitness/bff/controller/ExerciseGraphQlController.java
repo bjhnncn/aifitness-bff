@@ -3,6 +3,7 @@ import com.aifitness.bff.client.ExerciseDbClient;
 import com.aifitness.bff.client.UpstreamException;
 import com.aifitness.bff.dto.exercise.Exercise;
 import com.aifitness.bff.dto.exercise.PlanTier;
+import com.aifitness.bff.exception.BadUserInputException;
 import com.aifitness.bff.service.BodyPartFilter;
 import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
@@ -55,6 +56,15 @@ public class ExerciseGraphQlController {
         List<Exercise> list = exerciseDbClient.exercisesByBodyPart(bodyPart);
         return list == null ? List.of() : list;
     }
+    @QueryMapping
+    public Exercise exerciseByName(@Argument String name) {
+        String trimmed = name == null ? "" : name.trim();
+        if (trimmed.isEmpty() || trimmed.length() > 60) {
+            throw new BadUserInputException("name must be 1-60 characters");
+        }
+        return exerciseDbClient.exerciseByName(trimmed);
+    }
+
     /**
      * Resolves {@code Exercise.gifDataUrl} for a whole list at once. Runs only when the client
      * selects the field. Images are cached per exercise id in {@link ExerciseDbClient#image}.

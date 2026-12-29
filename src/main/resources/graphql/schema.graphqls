@@ -31,4 +31,3 @@ input LoginInput { email: String! password: String! }
 input ResetPasswordInput { email: String! newPassword: String! }
 input ContactInput { email: String! message: String! }
 
-

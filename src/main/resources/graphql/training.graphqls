@@ -1,0 +1,40 @@
+extend type Query {
+  myProfile: Profile
+  workouts(from: String!, to: String!): [Workout!]!
+  bodyWeights(from: String!, to: String!): [WeightEntry!]!
+  myRoutines: [Routine!]!
+}
+
+extend type Mutation {
+  saveProfile(input: ProfileInput!): Profile!
+  logWorkout(input: WorkoutInput!): Workout!
+  deleteWorkout(id: ID!): Boolean!
+  logBodyWeight(input: WeightInput!): WeightEntry!
+  saveRoutine(input: RoutineInput!): Routine!
+  deleteRoutine(id: ID!): Boolean!
+}
+
+enum Sex { MALE FEMALE }
+enum ActivityLevel { SEDENTARY LIGHT MODERATE ACTIVE ATHLETE }
+enum Goal { LOSE MAINTAIN GAIN }
+enum DietPreference { VEG EGG NONVEG }
+enum ExperienceLevel { BEGINNER INTERMEDIATE ADVANCED }
+enum TrainingPlace { GYM HOME }
+enum InjuryArea { SHOULDER KNEE LOWER_BACK WRIST }
+enum ExerciseKind { STRENGTH CARDIO TIMED }
+enum MuscleGroup { CHEST BACK SHOULDERS ARMS LEGS CORE CARDIO FULL_BODY }
+
+type Profile { heightCm: Float! weightKg: Float! age: Int! sex: Sex! activity: ActivityLevel! goal: Goal! weeklyWorkoutGoal: Int! dietPreference: DietPreference! experienceLevel: ExperienceLevel! trainingPlace: TrainingPlace! sessionMinutes: Int! avoidAreas: [InjuryArea!]! }
+type WorkoutSet { reps: Int weightKg: Float durationSeconds: Int distanceMeters: Float }
+type WorkoutEntry { exerciseName: String! exerciseId: String muscleGroup: MuscleGroup! kind: ExerciseKind! sets: [WorkoutSet!]! }
+type Workout { id: ID! date: String! title: String durationMinutes: Int rpe: Int notes: String entries: [WorkoutEntry!]! }
+type WeightEntry { date: String! weightKg: Float! }
+type Routine { id: ID! name: String! entries: [WorkoutEntry!]! }
+
+input ProfileInput { heightCm: Float! weightKg: Float! age: Int! sex: Sex! activity: ActivityLevel! goal: Goal! weeklyWorkoutGoal: Int! dietPreference: DietPreference! experienceLevel: ExperienceLevel! trainingPlace: TrainingPlace! sessionMinutes: Int! avoidAreas: [InjuryArea!]! }
+input WorkoutSetInput { reps: Int weightKg: Float durationSeconds: Int distanceMeters: Float }
+input WorkoutEntryInput { exerciseName: String! exerciseId: String muscleGroup: MuscleGroup! kind: ExerciseKind! sets: [WorkoutSetInput!]! }
+input WorkoutInput { date: String! title: String durationMinutes: Int rpe: Int notes: String entries: [WorkoutEntryInput!]! }
+input WeightInput { date: String! weightKg: Float! }
+input RoutineInput { name: String! entries: [WorkoutEntryInput!]! }
+

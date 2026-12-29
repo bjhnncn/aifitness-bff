@@ -14,4 +14,3 @@ public class UpstreamException extends RuntimeException {
         return code;
     }
 }
-

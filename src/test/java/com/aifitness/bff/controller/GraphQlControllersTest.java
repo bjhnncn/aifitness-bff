@@ -81,4 +81,3 @@ class GraphQlControllersTest {
                 .containsExactly("chest", "back", "upper legs");
     }
 }
-

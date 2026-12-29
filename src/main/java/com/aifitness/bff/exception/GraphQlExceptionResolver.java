@@ -30,7 +30,7 @@ public class GraphQlExceptionResolver extends DataFetcherExceptionResolverAdapte
             int status = upstream.getStatusCode().value();
             if (status == 401) {
                 code = "UNAUTHENTICATED";
-                message = "Invalid credentials";
+                message = "Authentication failed";
                 type = ErrorType.UNAUTHORIZED;
             } else if (status == 409) {
                 code = "CONFLICT";
@@ -40,13 +40,21 @@ public class GraphQlExceptionResolver extends DataFetcherExceptionResolverAdapte
                 code = "NOT_FOUND";
                 message = "Resource not found";
                 type = ErrorType.NOT_FOUND;
-            } else if (status == 400) {
+            } else if (status == 400 || status == 422) {
                 code = "BAD_USER_INPUT";
                 message = "Invalid input";
                 type = ErrorType.BAD_REQUEST;
             } else {
                 return internal(env);
             }
+        } else if (ex instanceof UnauthenticatedException) {
+            code = "UNAUTHENTICATED";
+            message = "Authentication required";
+            type = ErrorType.UNAUTHORIZED;
+        } else if (ex instanceof BadUserInputException) {
+            code = "BAD_USER_INPUT";
+            message = ex.getMessage();
+            type = ErrorType.BAD_REQUEST;
         } else if (ex instanceof ConstraintViolationException || ex instanceof BindException) {
             code = "BAD_USER_INPUT";
             message = "Validation failed: " + validationDetail(ex);
@@ -88,4 +96,3 @@ public class GraphQlExceptionResolver extends DataFetcherExceptionResolverAdapte
                 .build();
     }
 }
-

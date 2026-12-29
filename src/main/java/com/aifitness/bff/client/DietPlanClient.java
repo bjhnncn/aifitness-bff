@@ -32,4 +32,3 @@ public class DietPlanClient {
                 .body(DietPlanResponse.class);
     }
 }
-
